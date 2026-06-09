@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martha's Ultimate Birthday Vibe ✨</title>
+    <style>
+        /* === PALETTE SETUP (Inspired by Omah Lay's Soft Lavender & Deep Violet Vibe) === */
+        :root {
+            --pale-lavender: #e8e5fb;
+            --white: #ffffff;
+            --lavender-tone: #a294eb;   
+            --deep-purple: #1b0f33;    
+            --soft-purple: #523b9c;
+            --glass-bg: rgba(255, 255, 255, 0.22);
+            --glass-border: rgba(255, 255, 255, 0.45);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--pale-lavender) 0%, var(--lavender-tone) 100%);
+            color: var(--deep-purple);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* === CINEMATIC AD-VIDEO TRANSITIONS === */
+        .video-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.2s ease;
+            transform: scale(1.08) translateZ(0);
+        }
+
+        .video-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateZ(0);
+        }
+
+        .video-slide.previous {
+            opacity: 0;
+            transform: scale(0.92) translateZ(0);
+        }
+
+        /* === ADVERTISING-STYLE FULLPAGE BACKGROUND LAYERS === */
+        .bg-graphic {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            opacity: 0.32; 
+            filter: contrast(105%) brightness(100%) grayscale(15%);
+            transition: transform 12s ease-out;
+        }
+
+        .active .bg-graphic {
+            transform: scale(1.18); 
+        }
+
+        /* === ELEVATED GLASSMORPHISM CONTAINERS === */
+        .content-overlay {
+            position: relative;
+            z-index: 2;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            padding: 45px;
+            border-radius: 35px;
+            width: 85%;
+            max-width: 580px;
+            box-shadow: 0 25px 55px rgba(27, 15, 51, 0.15);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Typography & Commercial Accents */
+        h1 {
+            font-size: 3.2em;
+            margin: 0 0 10px 0;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 4px 15px rgba(82, 59, 156, 0.35);
+        }
+
+        h2 {
+            font-size: 2.1em;
+            margin: 0 0 20px 0;
+            color: var(--deep-purple);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 1.15em;
+            line-height: 1.7;
+            color: var(--deep-purple);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .highlight-quote {
+            font-style: italic;
+            font-weight: 600;
+            color: var(--soft-purple);
+            border-left: 3px solid var(--white);
+            padding-left: 15px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        /* === BUTTONS === */
+        .action-btn {
+            background: var(--white);
+            color: var(--soft-purple);
+            border: none;
+            padding: 16px 42px;
+            font-size: 1.05em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(162, 148, 235, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(82, 59, 156, 0.4);
+            background: var(--deep-purple);
+            color: var(--white);
+        }
+
+        /* === INTERACTIVE MATRIX === */
+        .input-hero {
+            width: 85%;
+            padding: 18px;
+            border-radius: 50px;
+            border: 2px solid var(--white);
+            background: rgba(255, 255, 255, 0.55);
+            font-size: 1.25em;
+            color: var(--deep-purple);
+            text-align: center;
+            outline: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .input-hero:focus {
+            background: var(--white);
+            border-color: var(--soft-purple);
+            box-shadow: 0 0 20px rgba(162, 148, 235, 0.5);
+        }
+
+        #error-prompter {
+            min-height: 65px;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #721c24;
+            line-height: 1.6;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+
+        audio { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="promo-track" loop>
+        <source src="birthday-music.mp3" type="audio/mpeg">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/2/28/Erik_Satie_-_Gymnop%C3%A9die_No._1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="video-slide active" id="slide-0">
+        <div class="content-overlay">
+            <h1>MARTHA</h1>
+            <h2>JUNE 11 // THE REEL</h2>
+            <p>Welcome to an immersive digital display curated entirely around your grace, your favorite tones, and your future adventures.</p>
+            <button class="action-btn" onclick="startReel()">Initiate Experience</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-1">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1920&q=80" alt="Beautiful Celebration Background">
+        <div class="content-overlay">
+            <h2>The Perfect Companion</h2>
+            <p>To my best friend, thank you for being a constant anchor of joy. Your loyalty and light make the world infinitely better. May your life continuously overflow with unconditional peace, golden opportunities, and beautiful laughter.</p>
+            <div class="highlight-quote">
+                "There are friends, there is family, and then there are those rare souls who become the caretakers of our happiest memories."
+            </div>
+            <button class="action-btn" onclick="nextSlide(1)">Continue ➔</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-2">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=1920&q=80" alt="Warm ambient light overhead">
+        <div class="content-overlay">
+            <h2>A Year of Elevation</h2>
+            <p>Looking back at everything you have conquered, your strength is truly inspiring. This new chapter isn't just about growing older—it's about stepping completely into your power, watching your dreams crystallize, and seeing your hard work pay off in beautiful ways.</p>
+            <div class="highlight-quote">
+                "Your path is unique, your energy is irreplaceable, and your potential is entirely limitless."
+            </div>
+            <button class="action-btn" onclick="nextSlide(2)">Keep Walking ➔</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-3">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1920&q=80" alt="Aesthetic Background">
+        <div class="content-overlay">
+            <h2>Speech Immunity Granted</h2>
+            <p>Because your peace of mind means everything on June 11th, you are hereby granted complete, absolute immunity from making any awkward morning speeches! No standing up, no clearing your throat—just pure, luxurious silence while everyone else celebrates you. 😂</p>
+            <button class="action-btn" onclick="nextSlide(3)">Advance Frame ➔</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-4">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=80" alt="Soft celebratory lights">
+        <div class="content-overlay">
+            <h2>Protect Your Joy</h2>
+            <p>May your days be free of stress and filled with the simple, exquisite things that bring a smile to your face. Keep surrounded by love, remain fiercely authentic, and remember that you bring an unmatchable aesthetic vibe wherever you step.</p>
+            <div class="highlight-quote">
+                "Choose happiness today, tomorrow, and every single second of this spectacular new year."
+            </div>
+            <button class="action-btn" onclick="nextSlide(4)">Next Frame ➔</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-5">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?auto=format&fit=crop&w=1920&q=80" alt="Turkey Cappadocia hot air balloons Full Page">
+        <div class="content-overlay">
+            <h2>Destined For Horizons</h2>
+            <p>Your dream of exploring Turkey is already written in the stars. Picture your pristine white outfit matching the soft clouds over Cappadocia as hot air balloons rise with the sun. You deserve a life full of global wonders.</p>
+            <div class="highlight-quote">
+                "The world is vast, and your spirit is built to wander through the most beautiful corners of it."
+            </div>
+            <button class="action-btn" onclick="nextSlide(5)">See Deep Wishes ➔</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-6">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80" alt="Serene gorgeous mountain horizons">
+        <div class="content-overlay">
+            <h2>Your Future is Bright</h2>
+            <p>Never minimize your impact. You change entire environments just by walking into them with your kind heart and steady soul. Here's to more breakthroughs, more clarity, and an abundance of unforgettable milestones ahead.</p>
+            <div class="highlight-quote">
+                "The finest days of your life are waiting to meet you in the future."
+            </div>
+            <button class="action-btn" onclick="nextSlide(6)">Receive Blessings ➔</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-7">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1920&q=80" alt="Rose Gold Aesthetics">
+        <div class="content-overlay">
+            <h2>Divine Blessings</h2>
+            <p>May this new year be a testament to your hard work, elegant heart, and boundless potential. You are deeply cherished.</p>
+            <div class="highlight-quote">
+                "May He give you the desire of your heart and make all your plans succeed." — Psalm 20:4
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.2); padding: 20px; border-radius: 20px; margin-top: 20px; border: 1px solid var(--white);">
+                <h4 style="margin: 0 0 10px 0; color: var(--soft-purple); text-transform: uppercase; letter-spacing: 1px;">🚨 MANDATORY DARE 🚨</h4>
+                <p style="margin: 0; font-size: 1.1em;">I dare you to call Micah immediately at <strong>+255752195084</strong>, shout <strong>"WHY?!"</strong> directly down the line at the top of your voice, and instantly hang up. No hesitation!</p>
+            </div>
+            <button class="action-btn" style="margin-top: 25px;" onclick="nextSlide(7)">Access Final Vault ➔</button>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-8">
+        <div class="content-overlay" id="gate-card">
+            <h2>Final Integrity Check</h2>
+            <p>To finalize your birthday processing and unlock the grand mystery setup, fulfill the validation criteria below:</p>
+            <h3 style="font-size: 1.5em; color: var(--soft-purple); margin-bottom: 20px;">Who do you love?</h3>
+            
+            <input type="text" id="prank-box" class="input-hero" placeholder="Answer carefully..." onkeypress="handleKey(event)">
+            <br><br>
+            <button class="action-btn" onclick="processPrank()">Verify Credentials</button>
+            
+            <div id="error-prompter"></div>
+        </div>
+    </div>
+
+    <div class="video-slide" id="slide-9">
+        <img class="bg-graphic" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1920&q=80" alt="Glitter Celebration">
+        <div class="content-overlay">
+            <h1 style="color: var(--white); font-size: 3.5em;">UNLOCKED 🔓</h1>
+            <h2 style="color: var(--deep-purple); margin-top: 10px;">Happy Birthday Martha!</h2>
+            <p style="font-size: 1.25em; font-weight: 500; line-height: 1.8; color: var(--deep-purple); margin-top: 20px;">
+                Please take a screenshot of this message and send to Micah to just take what Micah dared you won't!
+            </p>
+            <div style="font-size: 3.5em; margin-top: 15px;">🕊️✨🤍</div>
+        </div>
+    </div>
+
+    <script>
+        function startReel() {
+            let track = document.getElementById('promo-track');
+            track.volume = 0.6; /* Perfectly balanced for soft piano storytelling */
+            track.play().catch(err => console.log("Audio waiting for bypass...", err));
+            nextSlide(0);
+        }
+
+        function nextSlide(index) {
+            let current = document.getElementById('slide-' + index);
+            let next = document.getElementById('slide-' + (index + 1));
+            
+            if(current && next) {
+                current.classList.remove('active');
+                current.classList.add('previous');
+                next.classList.add('active');
+            }
+        }
+
+        const holyVerses = [
+            "Incorrect. 💔 'The heart is deceitful above all things...' (Jeremiah 17:9). Try again.",
+            "That isn't true love... 'Love is patient, love is kind', but your answer missed the mark. Try again.",
+            "Deeply heartbreaking... 💔 'Even my close friend in whom I trusted has lifted his heel against me.' (Psalm 41:9). Who do you truly love?",
+            "Is that where your devotion lies? 'For everything there is a season...' and this is a season of wrong answers. Try again.",
+            "A total heartbreak! 💔 True love never fails, but that response completely did. Look higher. Try again."
+        ];
+        let scriptIndex = 0;
+
+        function handleKey(e) {
+            if (e.key === "Enter") processPrank();
+        }
+
+        function processPrank() {
+            let inputField = document.getElementById("prank-box");
+            let displayMsg = document.getElementById("error-prompter");
+            let card = document.getElementById("gate-card");
+            let response = inputField.value.toLowerCase().trim();
+
+            card.style.animation = 'none';
+            card.offsetHeight; /* Recalculate CSS Flow */
+
+            if(response === "") {
+                displayMsg.innerText = "Access Denied. You must specify an entity to check validation.";
+                triggerShake(card);
+                return;
+            }
+
+            if(response === "god") {
+                nextSlide(8);
+            } 
+            else if(response === "micah") {
+                displayMsg.innerHTML = "Seriously are you kidding, that boy has no feelings, he only love computers he can even lie his name 😂 💔";
+                inputField.value = "";
+                triggerShake(card);
+            } 
+            else {
+                displayMsg.innerText = holyVerses[scriptIndex % holyVerses.length];
+                scriptIndex++;
+                inputField.value = "";
+                triggerShake(card);
+            }
+        }
+
+        function triggerShake(el) {
+            el.style.animation = 'shake 0.4s ease';
+        }
+    </script>
+</body>
+</html>
